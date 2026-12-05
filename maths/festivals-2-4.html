@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>傳統節日練習 1下A 2.4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600&display=swap">
+<style>
+/* Layout: one A4-like worksheet column; each section is a sheet block with a number-chain / riddle grid. */
+:root{
+  --bg:#f3f6f4; --paper:#ffffff; --ink:#1f2a27; --muted:#5d6b66; --line:#c9d4cf;
+  --accent:#1c7a63; --accent-soft:#e1f1ea; --good:#1f8a4c; --bad:#c2412d; --hl:#fff4c2;
+  --f-display:"LXGW WenKai TC","Kaiti TC","STKaiti","Noto Sans TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141b19; --paper:#1d2624; --ink:#e7eeeb; --muted:#9aa9a3; --line:#3a4a45;
+  --accent:#5cc7a6; --accent-soft:#1f3a32; --good:#5fd08f; --bad:#ff8a73; --hl:#4a4220; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141b19; --paper:#1d2624; --ink:#e7eeeb; --muted:#9aa9a3; --line:#3a4a45;
+  --accent:#5cc7a6; --accent-soft:#1f3a32; --good:#5fd08f; --bad:#ff8a73; --hl:#4a4220; color-scheme:dark}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header.top{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--f-display);font-size:2rem;line-height:1.25;margin:0;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button,.btn{font:inherit;font-size:15px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);
+  padding:6px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"],.btn.solid{background:var(--accent);color:var(--paper)}
+.btn:focus-visible,.tabs button:focus-visible,input:focus-visible,.chip:focus-visible,.tf button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:20px max(16px,3vw);display:flex;flex-direction:column;gap:22px}
+.sheet-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sheet-head h2{font-family:var(--f-display);font-size:1.5rem;margin:0}
+.meta{color:var(--muted);font-size:15px}
+.namebar{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.namebar span{border-bottom:1px solid var(--line);min-width:120px;display:inline-block}
+section.part{display:flex;flex-direction:column;gap:12px}
+.part h3{font-family:var(--f-display);font-size:1.2rem;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.part h3 .marks{font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400}
+.instr{margin:0;color:var(--muted)}
+ol.items{margin:0;padding-left:1.8em;display:flex;flex-direction:column;gap:14px}
+ol.items>li{padding-left:4px}
+.rule{font-size:14px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:4px;margin-left:6px;white-space:nowrap}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;font-variant-numeric:tabular-nums;font-size:1.15rem}
+.chain .arrow{color:var(--muted)}
+.chain .given{min-width:2.4em;text-align:center}
+input.box{width:2.9em;height:2.1em;font:inherit;font-size:1.1rem;text-align:center;border:2px solid var(--ink);border-radius:3px;
+  background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;padding:0}
+input.box.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
+input.box.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.bubble{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--paper);max-width:60ch}
+.who{font-family:var(--f-display);font-weight:700;color:var(--accent);margin-right:6px}
+.dots{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}
+.grp{display:grid;gap:4px;padding:6px;border:1.5px dashed var(--line);border-radius:8px}
+.grp i{width:14px;height:14px;border-radius:50%;background:var(--accent);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:inherit;font-size:1.2rem;min-width:3em;padding:4px 10px;border:2px solid transparent;border-radius:999px;background:var(--accent-soft);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--hl)}
+.chip.ok{border-color:var(--good)} .chip.no{border-color:var(--bad)}
+.tf{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.tf button{font:inherit;width:2.2em;height:2em;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer}
+.tf button[aria-pressed="true"]{border-color:var(--ink);background:var(--hl)}
+.tf.ok button[aria-pressed="true"]{border-color:var(--good)} .tf.no button[aria-pressed="true"]{border-color:var(--bad)}
+.sg{font:inherit;font-size:1.2rem;width:2.2em;height:2em;border:2px dashed var(--accent);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer;font-weight:700}
+.sg:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sgrp.ok .sg{border-style:solid;border-color:var(--good)} .sgrp.no .sg{border-style:solid;border-color:var(--bad)}
+.order.ok .sg{border-style:solid;border-color:var(--good)} .order.no .sg{border-style:solid;border-color:var(--bad)}
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-variant-numeric:tabular-nums}
+.cmp{display:inline-flex;gap:8px;align-items:center;font-size:1.2rem;font-variant-numeric:tabular-nums;margin-left:4px}
+.clockrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:4px}
+.clockrow .txt{min-width:0;flex:1 1 180px}
+.pickrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.pickrow button{border:2.5px solid transparent;border-radius:12px;background:var(--accent-soft);padding:4px;cursor:pointer;line-height:0}
+.pickrow button[aria-pressed="true"]{border-color:var(--ink);background:var(--hl)}
+.pick.ok button[aria-pressed="true"]{border-color:var(--good)} .pick.no button[aria-pressed="true"]{border-color:var(--bad)}
+.pickrow button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.weekwrap{overflow-x:auto;max-width:100%}
+table.week{border-collapse:collapse;width:100%;table-layout:fixed;text-align:center;font-size:14px}
+table.week th,table.week td{border:1.5px solid var(--line);padding:5px 1px}
+table.week th{background:var(--accent-soft);font-weight:600;line-height:1.3}
+table.week .emo{display:block;font-size:1.8rem;line-height:1.2}
+table.week .lbl2{display:block;font-size:12px;line-height:1.3}
+select.sel{font:inherit;font-size:1.1rem;min-width:3em;height:2.1em;border:2px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);text-align:center;padding:0 4px;margin:0 2px}
+select.sel.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
+select.sel.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+select.sel:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.qline{line-height:2.4}
+.calmini table.cal{max-width:300px;font-size:14px} .calmini table.cal th,.calmini table.cal td{height:1.9em}
+.mcrow{flex-direction:column;align-items:stretch;max-width:420px}
+.mcrow button{font:inherit;font-size:1rem;text-align:left;padding:8px 12px;line-height:1.5;color:var(--ink)}
+.multirow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px} .multirow .chip{font-size:1.05rem}
+.calq.ok .chip[aria-pressed="true"]{border-color:var(--good)} .calq.no .chip[aria-pressed="true"]{border-color:var(--bad)}
+.infotab table{border-collapse:collapse;font-size:15px} .infotab th,.infotab td{border:1.5px solid var(--line);padding:4px 10px;text-align:left}
+.infotab th{background:var(--accent-soft)}
+.calwrap{max-width:100%;margin-top:6px}
+table.cal{border-collapse:collapse;width:100%;max-width:420px;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
+table.cal caption{font-family:var(--f-display);font-weight:700;font-size:1.15rem;padding:4px;border:1.5px solid var(--line);border-bottom:0;background:var(--paper)}
+table.cal th,table.cal td{border:1.5px solid var(--line);padding:0;height:2.3em}
+table.cal th{background:var(--accent-soft);font-weight:600}
+table.cal td button{display:block;width:100%;min-height:2.3em;border:0;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+table.cal td button[aria-pressed="true"]{background:var(--hl);font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
+table.cal td button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.calq.ok button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--good)}
+.calq.no button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--bad)}
+.watch{display:inline-block;border:3px solid var(--ink);border-radius:14px;padding:0 12px;line-height:1.8;font-weight:700;font-variant-numeric:tabular-nums;margin:0 6px;background:var(--paper)}
+.toyrow button{font-size:1.8rem;line-height:1.2;padding:4px 10px}
+.ans-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.score{font-family:var(--f-display);font-size:1.3rem;color:var(--accent)}
+.note{font-size:14px;color:var(--muted);margin:0}
+.parent{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;margin:0;max-width:65ch}
+.voicebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.voicebar .lbl{font-weight:600}
+.seg{display:inline-flex;border:1.5px solid var(--accent);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--accent);padding:5px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.seg button:focus-visible,.spk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vstatus{font-size:13px;color:var(--muted);flex-basis:100%}
+.vstatus:empty{display:none}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--accent);
+  background:var(--accent-soft);color:var(--accent);cursor:pointer;padding:0;vertical-align:middle;margin-right:6px}
+.spk svg{width:18px;height:18px}
+.spk.on{background:var(--accent);color:var(--paper)}
+.speaking{background:var(--hl);border-radius:6px;box-shadow:0 0 0 6px var(--hl)}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.fc{perspective:700px;height:150px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+.fc:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:12px;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc-f{background:var(--paper)}
+.fc-f .w{font-family:var(--f-display);font-size:2.2rem;line-height:1.2;text-align:center}
+.fc-f .hint{font-size:12px;color:var(--muted)}
+.fc-b{background:var(--accent-soft);transform:rotateY(180deg)}
+.fc-b .e{font-size:2.2rem;line-height:1.1}
+.fc-b .w2{font-family:var(--f-display);font-size:1.3rem}
+.fc-b .en{font-size:14px;color:var(--muted);text-align:center;line-height:1.3}
+.fc.on .fc-b{box-shadow:0 0 0 3px var(--accent) inset}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+@media (max-width:480px){h1{font-size:1.6rem} input.box{width:2.6em}}
+@media print{
+  body{background:#fff;color:#000;padding:0} .tabs,.actions,.no-print,.voicebar,.spk{display:none!important}
+  .sheet{border:none;padding:0;break-after:page} [hidden]{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">港大同學會小學 · 一年級數學 · 1下A 單元 2 日期 · 根據 WS 2.4</div>
+    <h1>日期：中國傳統節日</h1>
+    <p class="lead">練習卷和模擬測驗的題型跟學校工作紙一樣：認識中國傳統節日和習俗，再看表和月曆找出 2026 年節日的日期。可以在畫面上直接作答，然後按「對答案」；也可以列印出來用筆做。</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-practice" aria-selected="true" data-show="practice">練習卷</button>
+      <button role="tab" id="tab-test" aria-selected="false" data-show="test">模擬測驗</button>
+      <button role="tab" id="tab-cards" aria-selected="false" data-show="cards">生字卡</button>
+      <button role="tab" id="tab-parent" aria-selected="false" data-show="parent">家長須知</button>
+    </div>
+  </header>
+
+  <div class="voicebar" role="group" aria-label="讀出題目">
+    <span class="lbl">讀出題目：</span>
+    <span class="seg">
+      <button type="button" id="lang-yue" data-lang="yue" aria-pressed="true">廣東話</button>
+      <button type="button" id="lang-cmn" data-lang="cmn" aria-pressed="false">普通話</button>
+    </span>
+    <span class="seg">
+      <button type="button" id="rate-slow" data-rate="0.75" aria-pressed="true">慢</button>
+      <button type="button" id="rate-norm" data-rate="1" aria-pressed="false">正常</button>
+    </span>
+    <span class="note">按題目旁的 <b>喇叭</b> 聽題目，再按一次停止。</span>
+    <span class="vstatus" id="vstatus" aria-live="polite"></span>
+  </div>
+
+  <div id="practice" class="sheet"></div>
+  <div id="test" class="sheet" hidden></div>
+  <div id="cards" class="sheet" hidden>
+    <div class="sheet-head"><h2>生字卡</h2><span class="meta">練習卷和模擬測驗裏的字詞</span></div>
+    <p class="instr">先看字，想想怎樣讀，再按一下卡片翻轉，就會聽到讀音。上面可以選廣東話或普通話。</p>
+    <div class="cardgrid" id="cardgrid"></div>
+  </div>
+  <div id="parent" class="sheet" hidden>
+    <div class="sheet-head"><h2>家長須知</h2></div>
+    <p class="parent">中國傳統節日跟農曆有關，所以每年的西曆日期都不同（清明節例外，大約在 4 月 4 至 6 日）。聖誕節、復活節、萬聖節、情人節是西方節日。</p>
+    <p class="parent">常見習俗：農曆新年貼揮春、收利是；元宵節吃湯圓、猜燈謎；清明節掃墓；端午節吃糉子、扒龍舟；中秋節賞月、吃月餅、提燈籠；重陽節登高、掃墓。</p>
+    <p class="parent">工作紙第 2 至 5 題問孩子最喜歡的節日、貼圖片和寫一項習俗，再向同學介紹。這些沒有標準答案，畫面上沒有計分，建議和孩子一起用口講練習：「我最喜歡的中國傳統節日是＿＿，我們會＿＿。」</p>
+    <p class="parent">「節日在何月何日」用的是 2026 年的日期，跟工作紙一樣。</p>
+    <p class="parent">模擬測驗建議限時 20 分鐘。按「交卷」會計分；做完後可按「顯示答案」一起檢討錯題。</p>
+  </div>
+</div>
+
+<script>
+const TOY={"🧸":"小熊","🐰":"小兔","🐷":"小豬","🐱":"小貓","🐶":"小狗","🐭":"小老鼠"};
+const TOYS=["🧸","🐰","🐷","🐱","🐶","🐭"];
+const DAYS=["日","一","二","三","四","五","六"];
+const RELS=["前","昨","今","明","後"];
+const MO=(name,start,days)=>({name,start,days});
+const SEP26=MO("2026年 九月",2,30), JUN26=MO("2026年 六月",1,30);
+const FEST='<table><thead><tr><th>2026 年的中國傳統節日</th><th>日期</th></tr></thead><tbody><tr><td>🧧 農曆新年（年初一）</td><td>2 月 17 日</td></tr><tr><td>🏮 元宵節</td><td>3 月 3 日</td></tr><tr><td>🪁 清明節</td><td>4 月 5 日</td></tr><tr><td>🐉 端午節</td><td>6 月 19 日</td></tr><tr><td>🥮 中秋節</td><td>9 月 25 日</td></tr><tr><td>⛰️ 重陽節</td><td>10 月 18 日</td></tr></tbody></table>';
+const PRACTICE = {
+  title:"練習卷", meta:"約 15 分鐘",
+  parts:[
+    {h:"一、哪些是中國的傳統節日？", instr:"點選所有中國的傳統節日（可以選多過一個）。", type:"q", items:[
+      {s:["以下哪些是中國的傳統節日？",{multi:["🎄 聖誕節","🪁 清明節","🐰 復活節","🧧 農曆新年","🎃 萬聖節","🥮 中秋節"],ans:[1,3,5]}]},
+    ]},
+    {h:"二、節日習俗", instr:"點選正確的答案。", type:"q", items:[
+      {s:["中秋節，我們會……",{mc:["賞月、吃月餅","收利是","掃墓","扒龍舟"],a:0}]},
+      {s:["農曆新年，我們會……",{mc:["吃糉子","收利是、拜年","登高","賞月"],a:1}]},
+      {s:["清明節，我們會……",{mc:["掛燈籠","吃月餅","掃墓","收利是"],a:2}]},
+      {s:["元宵節，我們會……",{mc:["扒龍舟","登高","掃墓","吃湯圓、猜燈謎"],a:3}]},
+    ]},
+    {h:"三、節日在何月何日？", instr:"看下面的表，回答問題。", html:FEST, type:"q", items:[
+      {s:["2026 年的農曆新年（年初一）在",{num:2},"月",{num:17},"日。"]},
+      {s:["2026 年的清明節在",{num:4},"月",{num:5},"日。"]},
+      {s:[{calshow:SEP26},"2026 年的中秋節在",{num:9},"月",{num:25},"日，是星期",{day:"五"},"。"]},
+    ]},
+  ]
+};
+const TEST = {
+  title:"模擬測驗", meta:"限時 15 分鐘", test:true,
+  parts:[
+    {h:"一、哪些是中國的傳統節日？", instr:"點選所有中國的傳統節日，全部選對才得分。", type:"q", per:1, items:[
+      {s:["以下哪些是中國的傳統節日？",{multi:["🐉 端午節","💝 情人節","⛰️ 重陽節","🎃 萬聖節","🏮 元宵節","🎄 聖誕節"],ans:[0,2,4]}]},
+    ]},
+    {h:"二、節日習俗", instr:"點選正確的答案。", type:"q", per:1, items:[
+      {s:["端午節，我們會……",{mc:["吃糉子、看龍舟比賽","賞月","收利是","猜燈謎"],a:0}]},
+      {s:["重陽節，我們會……",{mc:["吃月餅","登高、掃墓","吃湯圓","貼揮春"],a:1}]},
+      {s:["農曆新年，我們會……",{mc:["扒龍舟","賞月","貼揮春、收利是","掃墓"],a:2}]},
+      {s:["中秋節，我們會……",{mc:["吃糉子","登高","收利是","提燈籠、賞月"],a:3}]},
+    ]},
+    {h:"三、節日在何月何日？", instr:"看下面的表，回答問題。", html:FEST, type:"q", per:1, items:[
+      {s:["2026 年的元宵節在",{num:3},"月",{num:3},"日。"]},
+      {s:["2026 年的重陽節在",{num:10},"月",{num:18},"日。"]},
+      {s:[{calshow:JUN26},"2026 年的端午節在",{num:6},"月",{num:19},"日，是星期",{day:"五"},"。"]},
+    ]},
+  ]
+};
+
+function calTable(m,q){
+  const w=el("div","calwrap"); const t=el("table","cal");
+  let h=`<caption>${m.name}</caption><thead><tr>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody><tr>`;
+  for(let i=0;i<m.start;i++) h+="<td></td>";
+  for(let d=1;d<=m.days;d++){ const c=(m.start+d-1)%7; if(c===0&&d>1) h+="</tr><tr>";
+    h+= q?`<td><button type="button" data-d="${d}" aria-pressed="false" aria-label="${d} 日">${d}</button></td>`:`<td>${d}</td>`; }
+  const tail=(7-(m.start+m.days)%7)%7; for(let i=0;i<tail;i++) h+="<td></td>";
+  t.innerHTML=h+"</tr></tbody>"; w.append(t);
+  if(q) t.querySelectorAll("button").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"));
+  return w;
+}
+const sayToys=t=>t.replace(/🧸|🐰|🐷|🐱|🐶|🐭/gu,m=>TOY[m]).replace(/🏊|📘|💃|⚽|⚫|🎹/gu,"");
+function weekTable(cells){
+  const w=el("div","weekwrap"); const t=el("table","week");
+  t.innerHTML="<thead><tr>"+DAYS.map(d=>`<th>星期<br>${d}</th>`).join("")+"</tr></thead><tbody><tr>"+cells.map(c=>{
+    const m=c.match(/^(\S+)\s+(.+)$/); return `<td>${m?`<span class="emo">${m[1]}</span><span class="lbl2">${m[2]}</span>`:(c?`<span class="emo">${c}</span>`:"")}</td>`;}).join("")+"</tr></tbody>";
+  w.append(t); return w;
+}
+function selBox(opts,ans,pts,prefix,label){const s=el("select","sel"); s.id=prefix+"-x"+(uid++); s.dataset.a=ans; s.dataset.p=pts; s.setAttribute("aria-label",label);
+  s.innerHTML='<option value="">　</option>'+opts.map(o=>`<option value="${o}">${o}</option>`).join(""); return s;}
+function tableSay(p,l){ if(!p.table) return ""; return p.table.map((c,i)=>`星期${DAYS[i]}，${c?sayToys(c):(l==="yue"?"冇":"沒有")}`).join("。")+"。"; }
+
+/* ---------- Read aloud (Web Speech API, uses the device's own Cantonese / Mandarin voices) ---------- */
+const TTS={lang:"yue",rate:0.75,voices:[],cur:null};
+const SYN=("speechSynthesis" in window)?window.speechSynthesis:null;
+try{const s=JSON.parse(localStorage.getItem("tts")||"{}"); if(s.lang) TTS.lang=s.lang; if(s.rate===0.75||s.rate===1) TTS.rate=s.rate;}catch(e){}
+function saveTTS(){try{localStorage.setItem("tts",JSON.stringify({lang:TTS.lang,rate:TTS.rate}));}catch(e){}}
+function loadVoices(){ if(SYN){ TTS.voices=SYN.getVoices()||[]; } voiceStatus(); }
+function pickVoice(lang){
+  const v=TTS.voices, L=x=>(x.lang||"").toLowerCase().replace("_","-");
+  if(lang==="yue") return v.find(x=>/^(zh-hk|yue)/.test(L(x))) || v.find(x=>/cantonese|粵|廣東/i.test(x.name)) || null;
+  return v.find(x=>L(x)==="zh-cn") || v.find(x=>L(x)==="zh-tw") || v.find(x=>/^(cmn|zh)/.test(L(x)) && !/^zh-hk/.test(L(x))) || v.find(x=>/mandarin|普通話|國語/i.test(x.name)) || null;
+}
+function voiceStatus(){
+  const st=document.getElementById("vstatus"); if(!st) return;
+  if(document.getElementById("audio-data")){st.textContent="";return;}
+  if(!SYN){st.textContent="這個瀏覽器不支援朗讀。請改用 iPad / iPhone 的 Safari，或 Android / 電腦的 Chrome。";return;}
+  if(!TTS.voices.length){st.textContent="";return;}
+  const v=pickVoice(TTS.lang);
+  st.textContent=v?"":(TTS.lang==="yue"
+    ?"這部裝置找不到廣東話語音，會改用預設中文聲音。可在裝置設定中加入「粵語（香港）」語音。"
+    :"這部裝置找不到普通話語音，會改用預設中文聲音。可在裝置設定中加入「中文（普通話）」語音。");
+}
+if(SYN){ loadVoices(); SYN.onvoiceschanged=loadVoices; }
+function stopSpeak(){ if(SYN&&(SYN.speaking||SYN.pending)) SYN.cancel(); try{PLAYER.pause();}catch(e){} if(TTS.cur){TTS.cur.btn.classList.remove("on"); TTS.cur.box&&TTS.cur.box.classList.remove("speaking"); TTS.cur=null;} }
+const norm=t=>t.replace(/\$(\d+)/g,"$1元").replace(/[✓]/g,"剔號").replace(/[✗]/g,"交叉").replace(/□/g,"方格").replace(/「<」/g,"小於符號").replace(/「>」/g,"大於符號");
+let AUDIO=null; const PLAYER=new Audio(); PLAYER.preload="auto";
+function audioFor(lang,text){
+  if(AUDIO===null){ try{AUDIO=JSON.parse(document.getElementById("audio-data").textContent);}catch(e){AUDIO={};} }
+  const a=AUDIO[lang]&&AUDIO[lang][text]; return a?"data:audio/mpeg;base64,"+a:null;
+}
+function speak(raw,btn,box){
+  const text=norm(raw);
+  const same=TTS.cur&&TTS.cur.btn===btn; stopSpeak(); if(same) return;
+  const src=audioFor(TTS.lang,text);
+  if(src){
+    TTS.cur={btn,box}; btn.classList.add("on"); box&&box.classList.add("speaking");
+    PLAYER.src=src; PLAYER.playbackRate=TTS.rate; PLAYER.preservesPitch=true;
+    PLAYER.onended=PLAYER.onerror=()=>{ if(TTS.cur&&TTS.cur.btn===btn) stopSpeak(); };
+    const pr=PLAYER.play(); if(pr&&pr.catch) pr.catch(()=>{ if(TTS.cur&&TTS.cur.btn===btn) stopSpeak(); });
+    return;
+  }
+  if(!SYN){voiceStatus();return;}
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(TTS.lang); if(v){u.voice=v;u.lang=v.lang;} else u.lang=TTS.lang==="yue"?"zh-HK":"zh-CN";
+  u.rate=TTS.rate;
+  TTS.cur={btn,box}; btn.classList.add("on"); box&&box.classList.add("speaking");
+  u.onend=u.onerror=()=>{ if(TTS.cur&&TTS.cur.btn===btn) stopSpeak(); };
+  if(SYN.paused) SYN.resume();
+  SYN.speak(u);
+}
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+window.__SAYS=[];
+function spk(textFn,boxFn){ window.__SAYS.push(textFn);const b=document.createElement("button"); b.type="button"; b.className="spk"; b.innerHTML=ICON; b.setAttribute("aria-label","讀出題目");
+  b.onclick=()=>speak(textFn(TTS.lang),b,boxFn?boxFn():b.parentElement); return b;}
+const HOW=l=>l==="yue"?"幾多":"多少";
+const BLANK="空格";
+const chainSay=seq=>seq.map(v=>Array.isArray(v)?BLANK:v).join("，");
+function sync(){
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===TTS.lang)));
+  document.querySelectorAll("[data-rate]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.rate===TTS.rate)));
+  voiceStatus();
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{TTS.lang=b.dataset.lang; stopSpeak(); saveTTS(); sync();});
+document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{TTS.rate=+b.dataset.rate; saveTTS(); sync();});
+sync();
+
+let uid=0;
+const el=(tag,cls,html)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;};
+function box(ans,pts,prefix){const i=el("input","box"); i.id=prefix+"-b"+(uid++); i.inputMode="numeric"; i.autocomplete="off"; i.maxLength=4; i.dataset.a=ans; i.dataset.p=pts; i.setAttribute("aria-label","答案"); return i;}
+function signBtn(prefix,opts){opts=opts||["<",">"]; const b=el("button","sg","?"); b.type="button"; b.id=prefix+"-s"+(uid++); b.setAttribute("aria-label","選擇符號");
+  b.onclick=()=>{b.textContent=b.textContent===opts[0]?opts[1]:opts[0];}; return b;}
+function chainRow(seq,pts,prefix){
+  const row=el("div","chain");
+  seq.forEach((v,k)=>{ if(k) row.append(el("span","arrow","→"));
+    row.append(Array.isArray(v)? box(v[0],pts,prefix) : el("span","given",String(v))); });
+  return row;
+}
+function render(root,data,prefix){
+  root.innerHTML="";
+  const head=el("div","sheet-head");
+  head.append(el("h2",null,data.title), el("span","meta",data.meta+(data.test?` · 滿分 <span id="${prefix}-full"></span> 分`:"")));
+  root.append(head);
+  root.append(el("div","namebar",`<div>姓名：<span></span></div><div>日期：<span></span></div>${data.test?'<div>得分：<span></span></div>':''}`));
+  data.parts.forEach((p,pi)=>{
+    const s=el("section","part"); const per=p.per||1;
+    const h=el("h3",null,p.h); s.append(h);
+    h.prepend(spk(l=>p.h+"。"+(p.instr||"")+tableSay(p,l)+(p.type==="circle"?`請點選所有${p.pick}。`:""), ()=>h));
+    if(p.instr) s.append(el("p","instr",p.instr));
+    if(p.table) s.append(weekTable(p.table));
+    if(p.cal) s.append(calTable(p.cal,false));
+    if(p.html) s.append(el("div","infotab",p.html));
+    if(p.type==="circle"){
+      s.append(el("p","instr",`點選（或用筆圈出）所有${p.pick}。`));
+      const wrap=el("div","chips"); wrap.dataset.pick=p.pick; wrap.dataset.p=per;
+      p.nums.forEach(n=>{const b=el("button","chip",String(n)); b.type="button"; b.id=`${prefix}-c${pi}-${n}`; b.setAttribute("aria-pressed","false"); b.dataset.n=n;
+        b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"); wrap.append(b);});
+      s.append(wrap);
+      if(data.test){const tgt=p.nums.filter(n=>(p.pick==="單數")===(n%2===1)).length; h.querySelector("span")||h.append(el("span","marks",`（${tgt*per} 分，圈錯一個扣 1 分）`));}
+    } else {
+      const ol=el("ol","items");
+      p.items.forEach(it=>{
+        const li=el("li");
+        if(p.type==="chain"){ if(it.rule) li.append(el("span","rule",it.rule)); li.append(chainRow(it.seq,per,prefix)); }
+        if(p.type==="dots"){
+          const d=el("div","dots"); const cols=it.g===10?5:it.g;
+          for(let k=0;k<it.n;k++){const g=el("div","grp"); g.style.gridTemplateColumns=`repeat(${cols},14px)`; for(let j=0;j<it.g;j++) g.append(el("i")); d.append(g);}
+          li.append(el("span",null,`每 ${it.g} 粒一數：`), d);
+          if(!p.noChain){const seq=[it.g]; for(let k=2;k<=it.n;k++) seq.push([it.g*k]); li.append(chainRow(seq,1,prefix));}
+          const line=el("div","ans-line"); line.append(el("span",null,"共有"), box(it.g*it.n,per,prefix), el("span",null,it.unit+"。")); li.append(line);
+        }
+        if(p.type==="tf"){
+          li.append(el("span",null,it.q));
+          const g=el("span","tf"); g.dataset.a=it.a; g.dataset.p=per;
+          [["✓",true],["✗",false]].forEach(([t,v])=>{const b=el("button",null,t); b.type="button"; b.id=prefix+"-t"+(uid++); b.dataset.v=v; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label",v?"對":"錯");
+            b.onclick=()=>{g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true");}; g.append(b);});
+          li.append(g);
+        }
+        if(p.type==="riddle"){
+          const bub=el("div","bubble"); bub.append(el("span","who",it.who+"："), document.createTextNode(it.t+" "), box(it.a,per,prefix), document.createTextNode(" "+it.u+"。"));
+          li.append(bub);
+        }
+        if(p.type==="sort"){
+          li.append(el("div",null,sortQ(it)));
+          const wrap=el("div","chips"); wrap.dataset.div=it.div.join(","); wrap.dataset.p=per; wrap.style.marginTop="6px";
+          it.nums.forEach(n=>{const b=el("button","chip",String(n)); b.type="button"; b.id=prefix+"-c"+(uid++); b.setAttribute("aria-pressed","false"); b.dataset.n=n;
+            b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"); wrap.append(b);});
+          li.append(wrap);
+          const ans=it.nums.filter(n=>fits(n,it.div)).sort((a,b)=>it.asc?a-b:b-a);
+          const row=el("div","order sgrp"); row.dataset.a=it.asc?"<":">"; row.dataset.p=per;
+          ans.forEach((n,k)=>{ if(k) row.append(signBtn(prefix)); row.append(box(n,per,prefix)); });
+          li.append(row);
+        }
+        if(p.type==="cmp"){
+          const row=el("span","cmp sgrp"); row.dataset.a=it.x<it.y?"<":">"; row.dataset.p=per;
+          row.append(el("span",null,String(it.x)), signBtn(prefix), el("span",null,String(it.y)));
+          li.append(row);
+        }
+        if(p.type==="q"){
+          if(it.note) li.append(el("div","rule",it.note));
+          const line=el("div","qline");
+          it.s.forEach(seg=>{
+            if(typeof seg==="string"){ line.append(document.createTextNode(seg)); return; }
+            if(seg.day) line.append(selBox(DAYS,seg.day,per,prefix,"星期幾"));
+            if(seg.rel) line.append(selBox(RELS,seg.rel,per,prefix,"哪一天"));
+            if(seg.num!=null) line.append(box(seg.num,per,prefix));
+            if(seg.watch) line.append(el("span","watch","⌚ "+seg.watch));
+            if(seg.calshow){ const c=calTable(seg.calshow,false); c.classList.add("calmini"); li.__pre=c; }
+            if(seg.mc){ const row=el("div","pickrow pick mcrow"); row.dataset.a=seg.a; row.dataset.p=per;
+              seg.mc.forEach((t,k)=>{const b=el("button",null,"ABCD"[k]+". "+t); b.type="button"; b.id=prefix+"-k"+(uid++); b.dataset.i=k; b.setAttribute("aria-pressed","false");
+                b.onclick=()=>{row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true");}; row.append(b);});
+              li.__post=row; }
+            if(seg.multi){ const row=el("div","calq multirow"); row.dataset.a=seg.ans.join(","); row.dataset.p=per;
+              seg.multi.forEach((t,k)=>{const b=el("button","chip",t); b.type="button"; b.id=prefix+"-m"+(uid++); b.dataset.d=k; b.setAttribute("aria-pressed","false");
+                b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"); row.append(b);});
+              li.__post=row; }
+            if(seg.cal){ const c=calTable(seg.cal.m,true); c.classList.add("calq"); c.dataset.a=seg.cal.ans.join(","); c.dataset.p=per; li.__cal=c; }
+            if(seg.toy){ const row=el("div","pickrow pick toyrow"); row.dataset.a=TOYS.indexOf(seg.toy); row.dataset.p=per;
+              TOYS.forEach((t,k)=>{const b=el("button",null,t); b.type="button"; b.id=prefix+"-k"+(uid++); b.dataset.i=k; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label",TOY[t]);
+                b.onclick=()=>{row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true");}; row.append(b);});
+              line.append(row); }
+          });
+          if(li.__pre) li.append(li.__pre); li.append(line); if(li.__cal) li.append(li.__cal); if(li.__post) li.append(li.__post);
+        }
+        if(p.type==="clock"){
+          const row=el("div","clockrow"); row.innerHTML=clockSVG(it);
+          const txt=el("div","txt"); const line=el("div","ans-line");
+          const g=el("span","sgrp"); g.dataset.a=it.m?"半":"正"; g.dataset.p=per; g.append(signBtn(prefix,["正","半"]));
+          line.append(el("span",null,it.t?"在":""), box(it.h,per,prefix), el("span",null,"時"), g, el("span",null,it.t?"，":""));
+          txt.append(line); if(it.t) txt.append(el("div",null,it.t)); row.append(txt); li.append(row);
+        }
+        if(p.type==="pick"){
+          li.append(el("div",null,`哪一個鐘面是 <b>${it.q}</b>？`));
+          const row=el("div","pickrow pick"); row.dataset.a=it.a; row.dataset.p=per;
+          it.opts.forEach((c,k)=>{const b=el("button",null,clockSVG(c,92)); b.type="button"; b.id=prefix+"-k"+(uid++); b.dataset.i=k; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label","鐘面 "+(k+1));
+            b.onclick=()=>{row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true");}; row.append(b);});
+          li.append(row);
+        }
+        if(p.type==="tfc"){
+          const row=el("div","clockrow"); row.innerHTML=clockSVG(it.c,110);
+          const txt=el("div","txt"); txt.append(el("span",null,it.label));
+          const g=el("span","tf"); g.dataset.a=it.a; g.dataset.p=per;
+          [["✓",true],["✗",false]].forEach(([t,v])=>{const b=el("button",null,t); b.type="button"; b.id=prefix+"-t"+(uid++); b.dataset.v=v; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label",v?"對":"錯");
+            b.onclick=()=>{g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true");}; g.append(b);});
+          txt.append(g); row.append(txt); li.append(row);
+        }
+        if(p.type==="word"){
+          li.append(el("div",null,it.t), chainRow(it.seq,per,prefix));
+          const line=el("div","ans-line"); line.append(el("span",null,it.pre), box(it.a,per,prefix), el("span",null,it.u+"。")); li.append(line);
+        }
+        const say={
+          chain:l=>(it.rule?it.rule+"。":"")+chainSay(it.seq)+"。"+(l==="yue"?"空格要填咩數字？":"空格要填甚麼數字？"),
+          dots:l=>`每組有 ${it.g} 粒。每 ${it.g} 粒一數，一共有${HOW(l)}粒？`,
+          tf:l=>it.q+(l==="yue"?"啱定錯？":"對還是錯？"),
+          riddle:l=>it.who+(l==="yue"?"話：":"說：")+it.t+HOW(l)+it.u+"？",
+          word:l=>it.t+"。"+chainSay(it.seq)+"。",
+          q:l=>(it.note?it.note:"")+sayToys(it.s.map(seg=>typeof seg==="string"?seg:(seg.cal||seg.toy||seg.calshow?"":(seg.mc?"。"+seg.mc.map((t,k)=>"ABCD"[k]+"，"+t).join("。"):(seg.multi?"。"+seg.multi.join("，").replace(/\p{Extended_Pictographic}/gu,""):(seg.watch?seg.watch.split("-").join("，"):(seg.day?"幾":(seg.rel?"空格":(l==="yue"?"幾多":"多少")))))))).join("")),
+          clock:l=>(it.t?it.t+" ":"")+(l==="yue"?"睇吓個鐘，係幾點？係幾點正，定係幾點半？":"看看鐘面，是幾點？是幾點正，還是幾點半？"),
+          pick:l=>(l==="yue"?`邊一個鐘面係 ${it.q}？`:`哪一個鐘面是 ${it.q}？`),
+          tfc:l=>(l==="yue"?`呢個鐘面係 ${it.label}，啱定錯？`:`這個鐘面是 ${it.label}，對還是錯？`),
+          sort:l=>sortQ(it)+(l==="yue"?"啲數字係：":"數字有：")+it.nums.join("，")+"。",
+          cmp:l=>`${it.x} 同 ${it.y}，${l==="yue"?"應該用":"應該用"}大於定小於符號？`.replace("同",l==="yue"?"同":"和").replace("定",l==="yue"?"定":"還是"),
+        }[p.type];
+        if(say){ const tgt=p.type==="riddle"?li.querySelector(".bubble"):li; tgt.prepend(spk(say,()=>li)); }
+        ol.append(li);
+      });
+      s.append(ol);
+      if(data.test){ const m=sectionMax(s); h.append(el("span","marks",`（${m} 分）`)); }
+    }
+    root.append(s);
+  });
+  const act=el("div","actions");
+  const chk=el("button","btn solid",data.test?"交卷":"對答案"); chk.type="button"; chk.id=prefix+"-check";
+  const show=el("button","btn","顯示答案"); show.type="button"; show.id=prefix+"-show";
+  const clr=el("button","btn","清除重做"); clr.type="button"; clr.id=prefix+"-clear";
+  const sc=el("span","score"); sc.id=prefix+"-score"; sc.setAttribute("aria-live","polite");
+  act.append(chk,show,clr,sc); root.append(act);
+  if(data.test){ document.getElementById(prefix+"-full").textContent=sheetMax(root); }
+  chk.onclick=()=>{const [got,max]=grade(root); sc.textContent=data.test?`得分：${got} / ${max}`:`答對 ${got} / ${max}`;};
+  show.onclick=()=>{fillAnswers(root); grade(root); sc.textContent="已顯示答案";};
+  clr.onclick=()=>{render(root,data,prefix);};
+}
+function sectionMax(s){let m=0; s.querySelectorAll("input.box,select.sel").forEach(i=>m+=+i.dataset.p); s.querySelectorAll(".tf,.sgrp,.pick,.calq").forEach(t=>m+=+t.dataset.p); s.querySelectorAll(".chips").forEach(c=>m+=targets(c).length*+c.dataset.p); return m;}
+function sheetMax(root){let m=0; root.querySelectorAll("section.part").forEach(s=>{m+=sectionMax(s);}); return m;}
+function targets(c){const all=[...c.querySelectorAll(".chip")]; if(c.dataset.div){const d=c.dataset.div.split(",").map(Number); return all.filter(b=>fits(+b.dataset.n,d));} return all.filter(b=>(c.dataset.pick==="單數")===(+b.dataset.n%2===1));}
+function grade(root){
+  let got=0,max=0;
+  root.querySelectorAll("input.box").forEach(i=>{const p=+i.dataset.p; max+=p; i.classList.remove("ok","no"); if(i.value.trim()==="") {i.classList.add("no"); return;} const ok=+i.value.trim()===+i.dataset.a; i.classList.add(ok?"ok":"no"); if(ok) got+=p;});
+  root.querySelectorAll(".tf").forEach(t=>{const p=+t.dataset.p; max+=p; t.classList.remove("ok","no"); const sel=t.querySelector('[aria-pressed="true"]'); const ok=sel&&sel.dataset.v===t.dataset.a; t.classList.add(ok?"ok":"no"); if(ok) got+=p;});
+  root.querySelectorAll(".chips").forEach(c=>{const p=+c.dataset.p; const tg=targets(c); max+=tg.length*p; let s=0;
+    c.querySelectorAll(".chip").forEach(b=>{b.classList.remove("ok","no"); const isT=tg.includes(b), on=b.getAttribute("aria-pressed")==="true";
+      if(isT&&on){s+=p;b.classList.add("ok");} else if(isT&&!on){b.classList.add("no");} else if(!isT&&on){s-=p;b.classList.add("no");}});
+    got+=Math.max(0,s);});
+  root.querySelectorAll("select.sel").forEach(x=>{const p=+x.dataset.p; max+=p; x.classList.remove("ok","no"); const ok=x.value===x.dataset.a; x.classList.add(ok?"ok":"no"); if(ok) got+=p;});
+  root.querySelectorAll(".calq").forEach(c=>{const p=+c.dataset.p; max+=p; c.classList.remove("ok","no"); const sel=[...c.querySelectorAll('button[aria-pressed="true"]')].map(b=>b.dataset.d).sort().join(","); const ok=sel===c.dataset.a.split(",").sort().join(","); c.classList.add(ok?"ok":"no"); if(ok) got+=p;});
+  root.querySelectorAll(".pick").forEach(g=>{const p=+g.dataset.p; max+=p; g.classList.remove("ok","no"); const sel=g.querySelector('[aria-pressed="true"]'); const ok=sel&&sel.dataset.i===g.dataset.a; g.classList.add(ok?"ok":"no"); if(ok) got+=p;});
+  root.querySelectorAll(".sgrp").forEach(g=>{const p=+g.dataset.p; max+=p; g.classList.remove("ok","no"); const ok=[...g.querySelectorAll(".sg")].every(b=>b.textContent===g.dataset.a); g.classList.add(ok?"ok":"no"); if(ok) got+=p;});
+  return [got,max];
+}
+function fillAnswers(root){
+  root.querySelectorAll("input.box").forEach(i=>i.value=i.dataset.a);
+  root.querySelectorAll(".tf").forEach(t=>t.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===t.dataset.a))));
+  root.querySelectorAll(".chips").forEach(c=>{const tg=targets(c); c.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(tg.includes(b))));});
+  root.querySelectorAll("select.sel").forEach(x=>x.value=x.dataset.a);
+  root.querySelectorAll(".calq").forEach(c=>{const a=c.dataset.a.split(","); c.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(a.includes(b.dataset.d))));});
+  root.querySelectorAll(".pick").forEach(g=>g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.i===g.dataset.a))));
+  root.querySelectorAll(".sgrp").forEach(g=>g.querySelectorAll(".sg").forEach(b=>b.textContent=g.dataset.a));
+}
+render(document.getElementById("practice"),PRACTICE,"pr");
+render(document.getElementById("test"),TEST,"ts");
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+  ["practice","test","cards","parent"].forEach(id=>document.getElementById(id).hidden=(id!==b.dataset.show));
+});
+const VOCAB=[{"w": "中國", "e": "🇨🇳", "en": "China / Chinese"}, {"w": "傳統", "e": "🏮", "en": "traditional"}, {"w": "節日", "e": "🎉", "en": "festival"}, {"w": "農曆新年", "e": "🧧", "en": "Lunar New Year"}, {"w": "元宵節", "e": "🏮", "en": "Lantern Festival"}, {"w": "清明節", "e": "🪁", "en": "Ching Ming Festival"}, {"w": "端午節", "e": "🐉", "en": "Dragon Boat Festival"}, {"w": "中秋節", "e": "🥮", "en": "Mid-Autumn Festival"}, {"w": "重陽節", "e": "⛰️", "en": "Chung Yeung Festival"}, {"w": "聖誕節", "e": "🎄", "en": "Christmas"}, {"w": "復活節", "e": "🐰", "en": "Easter"}, {"w": "萬聖節", "e": "🎃", "en": "Halloween"}, {"w": "習俗", "e": "🎎", "en": "custom"}, {"w": "賞月", "e": "🌕", "en": "look at the moon"}, {"w": "月餅", "e": "🥮", "en": "mooncake"}, {"w": "燈籠", "e": "🏮", "en": "lantern"}, {"w": "利是", "e": "🧧", "en": "red packet"}, {"w": "拜年", "e": "🙏", "en": "New Year visit"}, {"w": "揮春", "e": "🧧", "en": "New Year couplet"}, {"w": "湯圓", "e": "🍡", "en": "sweet rice balls"}, {"w": "燈謎", "e": "❓", "en": "lantern riddles"}, {"w": "掃墓", "e": "🪦", "en": "visit ancestors' graves"}, {"w": "糉子", "e": "🍙", "en": "rice dumpling"}, {"w": "龍舟", "e": "🚣", "en": "dragon boat"}, {"w": "登高", "e": "⛰️", "en": "climb a hill"}, {"w": "最喜歡", "e": "❤️", "en": "like best"}];
+(function(){
+  const g=document.getElementById("cardgrid"); if(!g) return;
+  VOCAB.forEach((v,i)=>{
+    const c=el("button","fc"); c.type="button"; c.id="fc-"+i; c.setAttribute("aria-label",v.w+"，按一下翻卡並讀出");
+    c.innerHTML=`<div class="fc-in"><div class="fc-f"><span class="w">${v.w}</span><span class="hint">按一下翻轉</span></div><div class="fc-b"><span class="e">${v.e}</span><span class="w2">${v.w}</span><span class="en">${v.en}</span></div></div>`;
+    c.onclick=()=>{ const back=!c.classList.contains("flip"); c.classList.toggle("flip",back);
+      if(back){ if(TTS.cur&&TTS.cur.btn===c) stopSpeak(); speak(v.w,c,null); } else if(TTS.cur&&TTS.cur.btn===c) stopSpeak(); };
+    g.append(c);
+  });
+})();
+</script>
+</body>
+</html>
